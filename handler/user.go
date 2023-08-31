@@ -156,8 +156,9 @@ func (h *userHandler) UploadAvatar(c *gin.Context) {
 		return
 	}
 
-	// harusnya dapat JWT, tapi sabar :)
-	userID := 1
+	// pengambilan data user dari midelware
+	currentUser := c.MustGet("currentUser").(user.User)
+	userID := currentUser.ID
 
 	// images/namafile.png
 	// path := "images/" + file.Filename
