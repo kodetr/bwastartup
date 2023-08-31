@@ -1,6 +1,7 @@
 package main
 
 import (
+	"bwastartsup/auth"
 	"bwastartsup/handler"
 	"bwastartsup/user"
 	"log"
@@ -24,9 +25,8 @@ func main() {
 
 	userRepository := user.NewRepository(db)
 	userService := user.NewService(userRepository)
-
-	userService.SaveAvatar(2, "images/2-profile.png")
-	userHandler := handler.NewUserHandler(userService)
+	authService := auth.NewService()
+	userHandler := handler.NewUserHandler(userService, authService)
 
 	router := gin.Default()
 	api := router.Group("/api/v1")
