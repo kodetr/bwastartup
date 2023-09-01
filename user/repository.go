@@ -2,6 +2,7 @@ package user
 
 import "gorm.io/gorm"
 
+// berfungsi memanipulasi data di database
 type Repository interface {
 	Save(user User) (User, error)
 	FindByEmail(email string) (User, error)
