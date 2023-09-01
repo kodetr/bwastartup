@@ -16,6 +16,15 @@ import (
 )
 
 func main() {
+
+	// err := godotenv.Load(".env")
+	// if err != nil {
+	// 	log.Fatalf("Some error occured. Err: %s", err)
+	// }
+
+	// val := os.Getenv("SECRET_KEY")
+	// fmt.Println(val)
+
 	var USER = "root"
 	var PASS = ""
 	var DB = "bwastartup"

@@ -1,6 +1,7 @@
 package auth
 
 import (
+	"bwastartsup/helper"
 	"errors"
 
 	"github.com/dgrijalva/jwt-go"
@@ -18,7 +19,7 @@ func NewService() *JwtService {
 	return &JwtService{}
 }
 
-var SECRET_KEY = []byte("BWATSARTUP_s3cr3T_k3Y")
+var SECRET_KEY = []byte(helper.JWTSecretKey())
 
 func (s *JwtService) GenerateToken(userID int) (string, error) {
 	claim := jwt.MapClaims{}
@@ -27,6 +28,8 @@ func (s *JwtService) GenerateToken(userID int) (string, error) {
 	token := jwt.NewWithClaims(jwt.SigningMethodHS256, claim)
 
 	signedToken, err := token.SignedString(SECRET_KEY)
+	//signedToken, err := token.SignedString(GetSECRETKEY)
+
 	if err != nil {
 		return signedToken, err
 	}
