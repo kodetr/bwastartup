@@ -1,5 +1,6 @@
 package user
 
+// format yang bakalan muncul dibagian JSON
 type UserFormatter struct {
 	ID         int    `json:"id"`
 	Name       string `json:"name"`
